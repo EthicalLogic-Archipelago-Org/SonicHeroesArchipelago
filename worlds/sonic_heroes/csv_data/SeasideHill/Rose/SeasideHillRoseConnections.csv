@@ -157,6 +157,7 @@ Rose,Seaside Hill,Big Ruin Beach Middle Path Tall Ruin Pillar After Checkpoint 1
 Rose,Seaside Hill,Big Ruin Beach Middle Path Tall Ruin Pillar After Checkpoint 1,Big Ruin Beach Island 2 After Checkpoint 1,RuinsNoTrigger,
 Rose,Seaside Hill,Big Ruin Beach Middle Path Tall Ruin Pillar After Checkpoint 1,Big Ruin Beach Top Path After Checkpoint 1,DashRampANDFlyAnyANDRuinsNoTrigger,
 Rose,Seaside Hill,Big Ruin Beach Top Path After Checkpoint 1,Big Ruin Beach Middle Path Tall Ruin Pillar After Checkpoint 1,MediumORGlideORFlyAnyORTornado0HoverORHammerHoverReset,
+Rose,Seaside Hill,Big Ruin Beach Top Path After Checkpoint 1,Big Ruin Beach Middle Path After Checkpoint 1,,
 Rose,Seaside Hill,Big Ruin Beach Top Path After Checkpoint 1,Big Ruin Beach Middle Path Bottom After Checkpoint 1,,
 Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Top Path After Checkpoint 1,(SpeedCharOR(FlyingCharANDPowerChar))ANDJump,
 Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Start Left Tall Ruin After Checkpoint 1,RuinsNoTriggerAND(FlyAnyORHammerHoverResetORGlideOR(MediumAND(SpeedCharORFlyingCharORJump))ORHoming0ORTornado0Hover),
