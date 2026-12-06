@@ -29,4 +29,4 @@ def can_goal_rule(world: SonicHeroesWorldBase) -> Rule[SonicHeroesWorldBase]:
         team_blast_rule &= CanTeamBlast(team=team)
         stage_objs_rule |= (has_stage_obj_rule(team=team, stage=Stage.SEASIDE_HILL, stage_obj=StageObj.SINGLE_SPRING) & has_stage_obj_rule(team=team, stage=Stage.SEASIDE_HILL, stage_obj=StageObj.TRIPLE_SPRING) & has_stage_obj_rule(team=team, stage=Stage.SEASIDE_HILL, stage_obj=StageObj.GOAL_RING) & has_stage_obj_rule(team=team, stage=Stage.SEASIDE_HILL, stage_obj=StageObj.MOVING_RUIN_PLATFORM))
 
-    return team_blast_rule & stage_objs_rule & HasFromListUnique(*[emerald.value for emerald in ChaosEmerald], count=7)
+    return team_blast_rule & stage_objs_rule & HasFromListUnique[SonicHeroesWorldBase](*[emerald.value for emerald in ChaosEmerald], count=7)

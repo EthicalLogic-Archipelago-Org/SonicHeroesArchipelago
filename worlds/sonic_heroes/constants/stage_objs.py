@@ -6,11 +6,29 @@ import enum
 
 from rule_builder.rules import Rule
 
+from ..helper_functions import get_default_true_rule
+from ..world_base import SonicHeroesWorldBase
 from .char_ability import Team
 from .stage import Stage
 
-from ..helper_functions import get_default_true_rule
-from ..world_base import SonicHeroesWorldBase
+
+class StageObjGenerationType(enum.Flag):
+    NONE = 0
+    GROUP = 1
+    FULL = 2
+
+    BOTH_GROUP_FULL = GROUP | FULL
+
+    # group location (will never match mod) (GROUP)
+    # full location (should always match mod) (this will gen) (FULL)
+    # group location that generates on full (BOTH)
+    # full location that doesnt generate (but is used to match the mod) (NONE)
+
+    # 5 ring group (BOTH)
+    # 1 ring full   (NONE)
+    # 2 ring full x 2   (NONE)
+
+
 
 class StageObj(enum.StrEnum):
     ALL_STAGE_OBJECTS = "All Stage Objects"
@@ -496,6 +514,7 @@ class StageObjBase:
     group: int = DEFAULT_STAGE_OBJ_ID_GROUP
     id_offset_group: int = DEFAULT_STAGE_OBJ_ID_OFFSET_GROUP
     id_offset_full: int = DEFAULT_STAGE_OBJ_ID_OFFSET_FULL
+    generation_type: StageObjGenerationType = StageObjGenerationType.BOTH_GROUP_FULL
     link_id: int = DEFAULT_STAGE_OBJ_LINK_ID
     x: float = DEFAULT_STAGE_OBJ_COORD
     y: float = DEFAULT_STAGE_OBJ_COORD

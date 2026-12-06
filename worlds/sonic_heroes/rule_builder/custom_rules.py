@@ -193,6 +193,8 @@ class HasCharacter(Rule[SonicHeroesWorldBase], game=SONIC_HEROES):
                 rule |= Has(item_name=f"{PROGRESSIVE} {team.value} {Ability.FLIGHT.ability_name}")
             case Ability.CHEESE_CANNON:
                 rule |= Has(item_name=f"{PROGRESSIVE} {team.value} {Ability.FLIGHT.ability_name}")
+            case Ability.FLOWER_STING:
+                rule |= Has(item_name=f"{PROGRESSIVE} {team.value} {Ability.FLIGHT.ability_name}")
             case Ability.POWER_ATTACK:
                 rule |= Has(item_name=f"{PROGRESSIVE} {team.value} {Ability.POWER_ATTACK.ability_name}")
             case Ability.COMBO_FINISHER:
@@ -481,6 +483,7 @@ class CanTeamBlast(Rule[SonicHeroesWorldBase], game=SONIC_HEROES):
             rule &= HasCharacter(character=character)
             for ability in character.get_abilities(world=world):
                 rule &= HasAbilityForCharacter(character=character, ability=ability)
+        rule &= HasAbilityForTeam(team=self.team, ability=Ability.JUMP)
         return rule.resolve(world=world)
         #return SonicHeroesMacroRule(child=rule, name=f"Team Blast as Team: {self.team}", description="Team Blast Description Here").resolve(world=world)
 

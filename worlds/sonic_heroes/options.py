@@ -144,6 +144,7 @@ class EnabledActsDark(SonicHeroesEnabledActsChoice):
     Which Team Dark Acts should be enabled?
     """
     display_name: str = "Enabled Acts For Team Dark"
+    default: ClassVar[int] = SonicHeroesEnabledActsChoice.option_act_b
 
 
 class StartingCharacterDark(Choice):
@@ -451,12 +452,29 @@ class BadnikBounce(SonicHeroesToggle):
     display_name: str = "Badnik Bounce"
 
 
-class CollisAbuse(SonicHeroesToggle):
+class CollisAbuse(Choice):
     """
-    Should Collision Abuse trick be enabled logically?
+    Should Collision Abuse tricks be enabled logically?
     This refers to jumping into slanted walls and collision to gain extra height
+    Super Bounce involves using rocket accel to gain significant extra height
     """
     display_name: str = "Collision Abuse"
+    option_disabled: int = 0
+    option_enabled: int = 1
+    option_enabled_with_super_bounce: int = 2
+    default: ClassVar[int] = option_disabled
+
+    @classmethod
+    def handle_logic_trick_explain(cls, expected_value: int) -> str:
+        match expected_value:
+            case cls.option_disabled:
+                return f"Collision Abuse Disabled"
+            case cls.option_enabled:
+                return f"Collision Abuse"
+            case cls.option_enabled_with_super_bounce:
+                return f"Collision Abuse with Super Bounce"
+            case _:
+                raise ValueError(f"Invalid expected value for handle logic trick explain")
 
 
 class HoverFrame(Choice):

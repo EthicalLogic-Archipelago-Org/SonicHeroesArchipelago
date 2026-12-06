@@ -17,7 +17,7 @@ from .constants.stage import Stage, StageType, Act
 from .constants.stage_objs import ENEMY_STAGE_OBJS, StageObj, STAGE_OBJ_INVALID_ID_OFFSET
 from .constants.triple_spring import TripleSpringData
 
-from .rule_builder.custom_rules import CanGetEmerald, CanGoalStage
+from .rule_builder.custom_rules import CanGetEmerald, CanGoalStage, HasStageObj
 from .rule_builder.functions_stage_obj import has_stage_obj_rule, can_break_key_cage
 from .helper_functions import get_obj_sanity_event_item_name
 from .rule_parser.functions_parser import get_parsed_data_module_for_team_stage
@@ -278,8 +278,7 @@ def generate_rose_obj_sanity() -> None:
     loc_id = LOCATION_START_ID_OFFSET + 0x6C8
     for reg_lvl in Stage.get_stages_of_type(stage_type=StageType.NORMAL_STAGE):
         for x in range(200):
-            # print(f"WHY ARE YOU NOT EXISTING")
-            append_location(name=f"{reg_lvl.stage_name} {Team.ROSE} {Act.ACT_B.get_act_str()} Rings Collected: {x + 1}", team=Team.ROSE, stage=reg_lvl, code=-999, act=2, parent_region=f"{reg_lvl} {Team.ROSE.value} {OBJ_SANITY}", rule_str="", rule=Has[SonicHeroesWorldBase](item_name=get_obj_sanity_event_item_name(team=Team.ROSE, stage=reg_lvl, act=Act.ACT_B), count=x + 1), loc_type=LocationType.OBJ_SANITY, location_groups=[OBJ_SANITY_LOCATION_GROUP])
+            append_location(name=f"{reg_lvl.stage_name} {Team.ROSE} {Act.ACT_B.get_act_str()} Rings Collected: {x + 1}", team=Team.ROSE, stage=reg_lvl, code=-999, act=2, parent_region=f"{reg_lvl.stage_name} {Team.ROSE.value} {OBJ_SANITY}", rule_str="", rule=Has[SonicHeroesWorldBase](item_name=get_obj_sanity_event_item_name(team=Team.ROSE, stage=reg_lvl, act=Act.ACT_B), count=x + 1), loc_type=LocationType.OBJ_SANITY, location_groups=[OBJ_SANITY_LOCATION_GROUP])
 
 
 def generate_chaotix_obj_sanity() -> None:
@@ -803,7 +802,7 @@ def generate_dark_obj_sanity_events() -> None:
         try:
             for egg_flapper in get_parsed_data_module_for_team_stage(team=team, stage=reg_lvl).egg_flappers:  # pyright: ignore[reportAny]
                 if egg_flapper.id_offset_full != STAGE_OBJ_INVALID_ID_OFFSET:  # pyright: ignore[reportAny]
-                    append_location(name=f"{reg_lvl.stage_name} {team.value} {egg_flapper.location_name} {OBJ_SANITY} {EVENT_LOCATION}", team=Team.DARK, stage=Stage.SEASIDE_HILL, code=EVENT_LOCATION_ID, act=2, parent_region=f"{egg_flapper.region_name}", rule_str=f"{egg_flapper.enemy_type} {EVENT_LOCATION}", rule=egg_flapper.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=Team.DARK, stage=reg_lvl, act=Act.ACT_B))  # pyright: ignore[reportAny]
+                    append_location(name=f"{reg_lvl.stage_name} {team.value} {Act.ACT_B.get_act_str()} {egg_flapper.location_name} {OBJ_SANITY} {EVENT_LOCATION}", team=Team.DARK, stage=Stage.SEASIDE_HILL, code=EVENT_LOCATION_ID, act=2, parent_region=f"{egg_flapper.region_name}", rule_str=f"{egg_flapper.enemy_type} {EVENT_LOCATION}", rule=egg_flapper.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=Team.DARK, stage=reg_lvl, act=Act.ACT_B))  # pyright: ignore[reportAny]
             #         events_created += 1
             # print(f"Created {events_created} Egg Flapper events for {team.value} {reg_lvl.stage_name}")
         except:
@@ -815,7 +814,7 @@ def generate_dark_obj_sanity_events() -> None:
         try:
             for egg_pawn in get_parsed_data_module_for_team_stage(team=team, stage=reg_lvl).egg_pawns:  # pyright: ignore[reportAny]
                 if egg_pawn.id_offset_full != STAGE_OBJ_INVALID_ID_OFFSET:  # pyright: ignore[reportAny]
-                    append_location(name=f"{reg_lvl.stage_name} {team.value} {egg_pawn.location_name} {OBJ_SANITY} {EVENT_LOCATION}", team=Team.DARK, stage=Stage.SEASIDE_HILL, code=EVENT_LOCATION_ID, act=2, parent_region=f"{egg_pawn.region_name}", rule_str=f"{egg_pawn.enemy_type} {EVENT_LOCATION}", rule=egg_pawn.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=Team.DARK, stage=reg_lvl, act=Act.ACT_B))  # pyright: ignore[reportAny]
+                    append_location(name=f"{reg_lvl.stage_name} {team.value} {Act.ACT_B.get_act_str()} {egg_pawn.location_name} {OBJ_SANITY} {EVENT_LOCATION}", team=Team.DARK, stage=Stage.SEASIDE_HILL, code=EVENT_LOCATION_ID, act=2, parent_region=f"{egg_pawn.region_name}", rule_str=f"{egg_pawn.enemy_type} {EVENT_LOCATION}", rule=egg_pawn.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=Team.DARK, stage=reg_lvl, act=Act.ACT_B))  # pyright: ignore[reportAny]
 #                     events_created += 1
 #             print(f"Created {events_created} Egg Pawn events for {team.value} {reg_lvl.stage_name}")
         except:
@@ -850,7 +849,7 @@ def generate_rose_rings_obj_sanity_events() -> None:
             for ring_group in ring_list:
                 if ring_group.id_offset_full != STAGE_OBJ_INVALID_ID_OFFSET:
                     for ring in range(ring_group.num_rings):
-                        append_location(name=f"{reg_lvl.stage_name} {team.value} {ring_group.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{ring_group.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=ring_group.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
+                        append_location(name=f"{reg_lvl.stage_name} {team.value} {Act.ACT_B.get_act_str()} {ring_group.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{ring_group.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=ring_group.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
             #         events_created += 1
             # print(f"Created {events_created} Egg Flapper events for {team.value} {reg_lvl.stage_name}")
         except:
@@ -886,7 +885,7 @@ def generate_rose_triple_springs_obj_sanity_events() -> None:
                             num_rings = 0
 
                     for ring in range(num_rings):
-                        append_location(name=f"{reg_lvl.stage_name} {team.value} {stage_obj.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{stage_obj.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=stage_obj.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
+                        append_location(name=f"{reg_lvl.stage_name} {team.value} {Act.ACT_B.get_act_str()} {stage_obj.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{stage_obj.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=stage_obj.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
             #         events_created += 1
             # print(f"Created {events_created} Egg Flapper events for {team.value} {reg_lvl.stage_name}")
         except:
@@ -922,7 +921,7 @@ def generate_rose_item_boxes_obj_sanity_events() -> None:
                             num_rings = 0
 
                     for ring in range(num_rings):
-                        append_location(name=f"{reg_lvl.stage_name} {team.value} {stage_obj.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{stage_obj.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=stage_obj.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
+                        append_location(name=f"{reg_lvl.stage_name} {team.value} {Act.ACT_B.get_act_str()} {stage_obj.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{stage_obj.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=stage_obj.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
             #         events_created += 1
             # print(f"Created {events_created} Egg Flapper events for {team.value} {reg_lvl.stage_name}")
         except:
@@ -958,7 +957,7 @@ def generate_rose_item_balloons_obj_sanity_events() -> None:
                             num_rings = 0
 
                     for ring in range(num_rings):
-                        append_location(name=f"{reg_lvl.stage_name} {team.value} {stage_obj.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{stage_obj.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=stage_obj.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
+                        append_location(name=f"{reg_lvl.stage_name} {team.value} {Act.ACT_B.get_act_str()} {stage_obj.location_name} Ring {ring + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{stage_obj.region_name}", rule_str=f" Rose Act B Ring {EVENT_LOCATION}", rule=stage_obj.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
             #         events_created += 1
             # print(f"Created {events_created} Egg Flapper events for {team.value} {reg_lvl.stage_name}")
         except:
@@ -983,7 +982,7 @@ def generate_rose_goal_ring_obj_sanity_events() -> None:
 
             if len(ring_list) > 0:
                 for x in range(200):
-                    append_location(name=f"{reg_lvl.stage_name} {team.value} Goal Ring {x + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{reg_lvl.stage_name} {team.value} Goal", rule_str=f"Rose Act B Ring {EVENT_LOCATION}", rule=CanGoalStage(team=team, stage=reg_lvl, act=Act.ACT_B) & Has[SonicHeroesWorldBase](item_name=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B)), loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
+                    append_location(name=f"{reg_lvl.stage_name} {team.value} {Act.ACT_B.get_act_str()} Goal Ring {x + 1} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=reg_lvl, code=EVENT_LOCATION_ID, act=2, parent_region=f"{reg_lvl.stage_name} {team.value} Goal", rule_str=f"Rose Act B Ring {EVENT_LOCATION}", rule=HasStageObj(team=team, stage=reg_lvl, stage_obj=StageObj.GOAL_RING) & Has[SonicHeroesWorldBase](item_name=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B), count=1), loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=team, stage=reg_lvl, act=Act.ACT_B))
                     # events_created += 1
             # print(f"Created {events_created} Egg Flapper events for {team.value} {reg_lvl.stage_name}")
         except:
@@ -999,7 +998,9 @@ def generate_chaotix_obj_sanity_events() -> None:
     try:
         # Seaside Hill
         for hermit_crab in get_parsed_data_module_for_team_stage(team=team, stage=Stage.SEASIDE_HILL).hermit_crabs:  # pyright: ignore[reportAny]
-            append_location(name=f"{Stage.SEASIDE_HILL.stage_name} {team.value} {hermit_crab.location_name} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=Stage.SEASIDE_HILL, code=EVENT_LOCATION_ID, act=1, parent_region=f"{hermit_crab.region_name}", rule_str=f"Hermit Crab {EVENT_LOCATION}", rule=hermit_crab.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=Team.CHAOTIX, stage=Stage.SEASIDE_HILL, act=Act.ACT_A))  # pyright: ignore[reportAny]
+            append_location(name=f"{Stage.SEASIDE_HILL.stage_name} {team.value} {Act.ACT_A.get_act_str()} {hermit_crab.location_name} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=Stage.SEASIDE_HILL, code=EVENT_LOCATION_ID, act=1, parent_region=f"{hermit_crab.region_name}", rule_str=f"Hermit Crab {Act.ACT_A.get_act_str()} {EVENT_LOCATION}", rule=hermit_crab.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=Team.CHAOTIX, stage=Stage.SEASIDE_HILL, act=Act.ACT_A))  # pyright: ignore[reportAny]
+            events_created += 1
+            append_location(name=f"{Stage.SEASIDE_HILL.stage_name} {team.value} {Act.ACT_B.get_act_str()} {hermit_crab.location_name} {OBJ_SANITY} {EVENT_LOCATION}", team=team, stage=Stage.SEASIDE_HILL, code=EVENT_LOCATION_ID, act=2, parent_region=f"{hermit_crab.region_name}", rule_str=f"Hermit Crab {Act.ACT_B.get_act_str()} {EVENT_LOCATION}", rule=hermit_crab.rule, loc_type=LocationType.EVENT, location_groups=[], locked_item=get_obj_sanity_event_item_name(team=Team.CHAOTIX, stage=Stage.SEASIDE_HILL, act=Act.ACT_B))  # pyright: ignore[reportAny]
             events_created += 1
     except:
         # print(f"Except clause here Egg Flapper ObjSanity Events")

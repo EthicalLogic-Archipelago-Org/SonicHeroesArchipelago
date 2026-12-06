@@ -104,9 +104,9 @@ def create_ability_items_for_character_and_team(world: SonicHeroesWorldBase, tea
                     create_item_and_append(world=world, name=f"{PROGRESSIVE} {team.value} {Ability.TORNADO.ability_name}", classification=ItemClassification.progression)
                     continue
 
-            if ability is Ability.THUNDER_SHOOT or ability is Ability.FLIGHT or ability is Ability.DUMMY_RINGS or ability is Ability.CHEESE_CANNON:
+            if ability is Ability.THUNDER_SHOOT or ability is Ability.FLIGHT or ability is Ability.DUMMY_RINGS or ability is Ability.CHEESE_CANNON or ability is Ability.FLOWER_STING:
                 if Ability.THUNDER_SHOOT in ability_list and Ability.FLIGHT in ability_list:
-                    if ability is Ability.DUMMY_RINGS or ability is Ability.CHEESE_CANNON:
+                    if ability is Ability.DUMMY_RINGS or ability is Ability.CHEESE_CANNON or ability is Ability.FLOWER_STING:
                         continue
                     create_item_and_append(world=world, name=f"{PROGRESSIVE} {team.value} {Ability.FLIGHT.ability_name}", classification=ItemClassification.progression)
                     continue
