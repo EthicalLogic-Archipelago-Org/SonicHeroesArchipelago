@@ -133,7 +133,7 @@ Rose,Seaside Hill,Big Ruin Beach Start Lower Cliffs After Checkpoint 1,Big Ruin 
 Rose,Seaside Hill,Big Ruin Beach Island 2 After Checkpoint 1,Big Ruin Beach Rising Ruin After Checkpoint 1,RuinsTriggerAND(((JumpORThundershoot0)ANDFlyAny)ORHammerHoverOR(MediumANDJumpANDGlide)),
 Rose,Seaside Hill,Big Ruin Beach End Path Before Checkpoint 2,Big Ruin Beach Rising Ruin After Checkpoint 1,MediumANDRuinsTriggerANDBellyFlopChainAND(BellyFlopFlyORGlide),
 Rose,Seaside Hill,Big Ruin Beach Island 2 After Checkpoint 1,Big Ruin Beach Island 1 After Checkpoint 1,HammerHoverOR(FlyAnyAND(JumpOR(Thundershoot0ANDFlyDepleteBoost)))OR(MediumANDJumpANDThundershoot0),Thundershoot0ANDFlyAny Can make it but you need to know about how to stop the flight meter from moving via thundershoot
-Rose,Seaside Hill,Big Ruin Beach Island 2 After Checkpoint 1,Big Ruin Beach Island 2 Ruins After Checkpoint 1,RuinsNoTriggerAND(JumpOR(Thundershoot0ANDFlyAny)),
+Rose,Seaside Hill,Big Ruin Beach Island 2 After Checkpoint 1,Big Ruin Beach Island 2 Ruins After Checkpoint 1,RuinsNoTriggerAND(JumpOR(Thundershoot0AND(FlyAnyORFullFlyingStackwithTallChar))),
 Rose,Seaside Hill,Big Ruin Beach Island 2 Ruins After Checkpoint 1,Big Ruin Beach Island 2 After Checkpoint 1,RuinsNoTrigger,
 Rose,Seaside Hill,Big Ruin Beach Island 2 After Checkpoint 1,Big Ruin Beach Island 2 Offshore Balloon,(JumpANDFlyAny)OR(JumpAND(Thundershoot0AND(MediumORTallChar))),
 Rose,Seaside Hill,Big Ruin Beach Island 2 Ruins After Checkpoint 1,Big Ruin Beach Island 2 Offshore Balloon,(PowerCharANDCannon)ORHammerHoverResetORThundershoot0,Aside From PowerCannon there’s no good way to get this without easily avoiding death and that’s only with a teammate
@@ -181,6 +181,7 @@ Rose,Seaside Hill,Big Ruin Beach Middle Path Ruin Before Checkpoint 1,Big Ruin B
 Rose,Seaside Hill,Big Ruin Beach Top Path After Checkpoint 1,Big Ruin Beach Middle Path Tree Spring Before Checkpoint 2,SingleSpringAND((JumpANDMediumAND(TallCharANDFlyingChar))ORHoming0ORFlyAnyORGlideORTornado0Hover),
 Rose,Seaside Hill,Big Ruin Beach Middle Path Tree Spring Before Checkpoint 2,Big Ruin Beach End Path Before Checkpoint 2 Item Balloon,FlyAnyANDSingleSpring,
 Rose,Seaside Hill,Big Ruin Beach Top Path After Checkpoint 1,Big Ruin Beach Start Tall Spearhead Ruin Platform After Checkpoint 1,(JumpAND((Homing0AND(AccelFullORHammerHover))ORFlyAny))OR(FlyAnyANDFlyDepleteBoostANDMedium),
+Rose,Seaside Hill,Big Ruin Beach End Path Before Checkpoint 2,Big Ruin Beach Island 2 Ruins After Checkpoint 1,BellyFlopChainANDRuinsNoTrigger,
 Rose,Seaside Hill,Big Ruin Beach End Path Before Checkpoint 2,Checkpoint 2,(JumpANDFlyAny)ORDashPanelORSpeedChar,
 Rose,Seaside Hill,Checkpoint 2,Big Ruin Beach End Path Before Checkpoint 2,,
 Rose,Seaside Hill,Big Ruin Beach End Path Before Checkpoint 2,Big Ruin Beach End Path Before Checkpoint 2 Item Balloon,(JumpANDFlyAny)OR(Thundershoot0ANDFlyGroundBounce)OR(CollisAbuseANDJumpAND(HammerHoverORHoming0))OR(CollisAbuseANDMediumANDJumpANDFullFlyingStackwithTallCharANDThundershoot0),
@@ -189,8 +190,8 @@ Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach S
 Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Start Above Falling Ruins After Checkpoint 1,((MediumORJump)ANDFlyAny)OR(Homing0AND(AccelFullORHammerHover))OR(AccelFullANDHammerHover)ORHammerHoverReset,
 Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Path After Blockage Before Big Ruin Beach After Checkpoint 1,MediumAND(FlyAnyOR(AccelFullAND(Homing0ANDHammerHover)ORHammerHoverReset))ANDJump,
 Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Start Lower Ruin Platform After Checkpoint 1,RuinsNoTriggerAND(JumpORFlyAny),
-,,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Start Lower Cliffs After Checkpoint 1,,
-,,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Island 1 After Checkpoint 1,,
+Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Start Lower Cliffs After Checkpoint 1,,
+Rose,Seaside Hill,Big Ruin Beach Middle Path After Checkpoint 1,Big Ruin Beach Island 1 After Checkpoint 1,,
 Rose,Seaside Hill,Big Ruin Beach End Path Before Checkpoint 2,Big Ruin Beach Island 2 Breakable Blocks,BellyFlopChain,
 Rose,Seaside Hill,Big Ruin Beach End Path Before Checkpoint 2,Big Ruin Beach Island 2 After Checkpoint 1,,
 Rose,Seaside Hill,Big Ruin Beach End Path Before Checkpoint 2,Big Ruin Beach Middle Path Tall Ruin Pillar After Checkpoint 1,(FlyingCharORSpeedCharORGlide)ANDJumpANDRuinsNoTrigger,
