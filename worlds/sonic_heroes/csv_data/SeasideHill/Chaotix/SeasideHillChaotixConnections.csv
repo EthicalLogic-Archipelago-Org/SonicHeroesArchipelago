@@ -1,4 +1,5 @@
 Team,Level,Source,Target,Rule,Notes
+Chaotix,Seaside Hill,Start,First Loop at Start of Level,,
 Chaotix,Seaside Hill,Big Special Ruin Before Volcano After Checkpoint 4,First Loop at Start of Level,FlowerStingANDWarpFlowerAND((Jump)OR(CollisAbuseANDFlyAnyANDThundershoot0)),
 Chaotix,Seaside Hill,First Loop at Start of Level,Warp Flower Before First Loop at Start of Level,,
 Chaotix,Seaside Hill,Warp Flower Before First Loop at Start of Level,First Loop at Start of Level,,
